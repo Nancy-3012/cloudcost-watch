@@ -6,7 +6,7 @@ Repositories: nancy-3012/cloudcost-watch
 ## Tasks
 
 - [x] Download real FOCUS sample and record columns
-- [ ] Scaffold server
+- [x] Scaffold server
 - [ ] Mongoose models
 - [ ] FOCUS CSV import
 - [ ] Cost summary and period comparison
