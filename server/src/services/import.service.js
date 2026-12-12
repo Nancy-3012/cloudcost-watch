@@ -4,6 +4,7 @@ import { CostRecord } from '../models/CostRecord.js';
 import { Anomaly } from '../models/Anomaly.js';
 import { HttpError } from '../utils/httpError.js';
 import { parseRow, resolveHeader } from './focusParser.service.js';
+import { runAnomalyDetection } from './anomaly.service.js';
 
 export const BATCH_SIZE = 1000;
 
@@ -114,7 +115,16 @@ export async function importCsv({ buffer, fileName }) {
     totalEffectiveCost: stats.totalEffectiveCost,
   });
   await doc.save();
-  return doc.toObject();
+
+  // The rows are stored either way; if detection fails, say so instead of failing the import.
+  let anomalies;
+  try {
+    anomalies = { detected: await runAnomalyDetection(doc) };
+  } catch (err) {
+    if (process.env.NODE_ENV !== 'test') console.error('Anomaly detection failed', err);
+    anomalies = { error: err.message };
+  }
+  return { ...doc.toObject(), anomalies };
 }
 
 function toImportError(err) {
