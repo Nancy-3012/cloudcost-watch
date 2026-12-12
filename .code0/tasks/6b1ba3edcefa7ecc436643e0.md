@@ -11,7 +11,7 @@ Repositories: nancy-3012/cloudcost-watch
 - [x] FOCUS CSV import
 - [x] Cost summary and period comparison
 - [x] Anomaly detection (median/MAD)
-- [ ] Anomaly harness
+- [x] Anomaly harness
 - [ ] Budgets and month-end forecast
 - [ ] Scaffold client
 - [ ] Shared components
