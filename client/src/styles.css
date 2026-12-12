@@ -8,6 +8,15 @@
   --ok: #15803d;
   --warn: #b45309;
   --bad: #b91c1c;
+  /* Chart colours: the dataviz skill's reference palette (light mode), used unchanged. */
+  --surface: #ffffff;
+  --text-secondary: #666666;
+  --series-1: #257de0; /* categorical slot 1, blue */
+  --diverging-up: #ec4647; /* diverging pair: red pole = cost went up */
+  --diverging-down: #257de0; /* blue pole = cost went down */
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --hover-wash: rgba(11, 11, 11, 0.04);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -68,4 +77,110 @@ h1 {
 
 .error {
   color: var(--bad);
+}
+
+/* DataTable */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.data-table caption {
+  text-align: left;
+  font-weight: 600;
+  padding: 0 0 0.5rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.data-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.data-table th button {
+  all: unset;
+  cursor: pointer;
+}
+
+.data-table th button:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.data-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table .empty {
+  text-align: center;
+  padding: 1.5rem;
+}
+
+/* PeriodPicker */
+.period-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem 0.75rem;
+  margin: 0 0 1rem;
+  background: var(--surface);
+}
+
+.period-picker legend {
+  font-weight: 600;
+  padding: 0 0.25rem;
+}
+
+.period-picker .presets {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.period-picker button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+}
+
+.period-picker button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.period-picker .error {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* CostChart */
+.chart {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.chart figcaption {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.chart-empty {
+  padding: 2rem 0;
+  text-align: center;
 }
