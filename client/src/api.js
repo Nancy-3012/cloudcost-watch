@@ -57,6 +57,18 @@ export const api = {
 };
 
 /**
+ * The last day with imported data, as "YYYY-MM-DD", from GET /imports.
+ * Bills are historical, so pages count their default periods back from this day, not today.
+ */
+export function latestDataDay(imports) {
+  const ends = (imports ?? [])
+    .filter((i) => i.status === 'completed' && i.periodEnd)
+    .map((i) => i.periodEnd.slice(0, 10))
+    .sort();
+  return ends.at(-1) ?? null;
+}
+
+/**
  * Loads GET `path` with `params` and returns { data, error, loading, reload }.
  * Refetches when the path or params change; pass a null path to skip loading.
  */

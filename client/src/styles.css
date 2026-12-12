@@ -79,6 +79,80 @@ h1 {
   color: var(--bad);
 }
 
+h2 {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* Page pieces */
+.upload-form,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.notice {
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 0.5rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.notice p {
+  margin: 0.4rem 0;
+}
+
+.notice-ok {
+  border-left-color: var(--ok);
+}
+
+.notice-error {
+  border-left-color: var(--bad);
+}
+
+.link-button {
+  all: unset;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.link-button:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 12rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
 /* DataTable */
 .data-table {
   width: 100%;

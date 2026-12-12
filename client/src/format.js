@@ -25,6 +25,23 @@ export function formatChange(fraction, digits = 1) {
 // Fixed names rather than Intl, whose short month names differ between ICU versions ("Sep" vs "Sept").
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+// "2024-09-20" -> "20 Sep".
+export function formatShortDate(value) {
+  if (!value) return '—';
+  const date = new Date(value.length === 10 ? `${value}T00:00:00Z` : value);
+  return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`;
+}
+
+// The dimensions the cost API can group by, with display labels.
+export const GROUP_BY_OPTIONS = [
+  { value: 'serviceName', label: 'Service' },
+  { value: 'serviceCategory', label: 'Service category' },
+  { value: 'subAccountName', label: 'Account' },
+  { value: 'regionId', label: 'Region' },
+  { value: 'chargeCategory', label: 'Charge category' },
+  { value: 'provider', label: 'Provider' },
+];
+
 // "2024-09-20" or "2024-09-20T00:00:00.000Z" -> "20 Sep 2024".
 export function formatDate(value) {
   if (!value) return '—';

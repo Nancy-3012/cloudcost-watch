@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout, { PAGES } from './components/Layout.jsx';
+import ImportPage from './pages/ImportPage.jsx';
+import OverviewPage from './pages/OverviewPage.jsx';
 
 // Stand-in until each page is built; the page tasks replace these one by one.
 function Placeholder({ title }) {
@@ -11,12 +13,17 @@ function Placeholder({ title }) {
   );
 }
 
+const BUILT = {
+  '/': <OverviewPage />,
+  '/import': <ImportPage />,
+};
+
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         {PAGES.map(({ path, label }) => (
-          <Route key={path} path={path} element={<Placeholder title={label} />} />
+          <Route key={path} path={path} element={BUILT[path] ?? <Placeholder title={label} />} />
         ))}
         <Route path="*" element={<Placeholder title="Page not found" />} />
       </Route>
