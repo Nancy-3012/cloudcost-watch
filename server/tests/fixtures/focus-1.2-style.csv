@@ -1,0 +1,4 @@
+ServiceProviderName,HostProviderName,InvoiceIssuerName,BillingPeriodStart,ChargePeriodStart,ChargePeriodEnd,ServiceName,ServiceCategory,ChargeCategory,BillingCurrency,EffectiveCost,BilledCost,SubAccountId,SubAccountName,RegionId,Tags
+Contoso Cloud,Contoso Cloud,Contoso Cloud,2025-06-01T00:00:00Z,2025-06-01T00:00:00Z,2025-06-02T00:00:00Z,Contoso VMs,Compute,Usage,EUR,12.50,12.50,sub-1,Team A,westeurope,"{""env"": ""prod"", ""cost_center"": 42}"
+Contoso Cloud,Contoso Cloud,Contoso Cloud,2025-06-01T00:00:00Z,2025-06-02T00:00:00Z,2025-06-03T00:00:00Z,Contoso Blob,Storage,Usage,EUR,3.20,3.20,sub-1,Team A,westeurope,
+Contoso Cloud,Contoso Cloud,Contoso Cloud,2025-06-01T00:00:00Z,2025-06-03T00:00:00Z,2025-06-04T00:00:00Z,Contoso VMs,Compute,Credit,EUR,-1.00,-1.00,sub-2,Team B,NULL,NULL

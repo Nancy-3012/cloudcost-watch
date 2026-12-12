@@ -8,7 +8,7 @@ Repositories: nancy-3012/cloudcost-watch
 - [x] Download real FOCUS sample and record columns
 - [x] Scaffold server
 - [x] Mongoose models
-- [ ] FOCUS CSV import
+- [x] FOCUS CSV import
 - [ ] Cost summary and period comparison
 - [ ] Anomaly detection (median/MAD)
 - [ ] Anomaly harness
