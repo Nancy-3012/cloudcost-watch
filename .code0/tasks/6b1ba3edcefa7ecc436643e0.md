@@ -15,7 +15,7 @@ Repositories: nancy-3012/cloudcost-watch
 - [x] Budgets and month-end forecast
 - [x] Scaffold client
 - [x] Shared components
-- [ ] Import and Overview pages
+- [x] Import and Overview pages
 - [ ] Compare page
 - [ ] Anomalies and Budgets pages
 - [ ] README
