@@ -23,6 +23,18 @@ export function daysInclusive(from, to) {
   return Math.round((to.getTime() - from.getTime()) / DAY_MS) + 1;
 }
 
+// "2024-09" -> { start: Sep 1, end: Sep 30, days: 30 } (UTC), or null if not a real month.
+export function monthBounds(month) {
+  const m = /^(\d{4})-(\d{2})$/.exec(month ?? '');
+  if (!m) return null;
+  const year = Number(m[1]);
+  const index = Number(m[2]) - 1;
+  if (index < 0 || index > 11) return null;
+  const start = new Date(Date.UTC(year, index, 1));
+  const end = new Date(Date.UTC(year, index + 1, 0));
+  return { start, end, days: end.getUTCDate() };
+}
+
 // Every day key from `from` to `to`, both included.
 export function eachDay(from, to) {
   const keys = [];

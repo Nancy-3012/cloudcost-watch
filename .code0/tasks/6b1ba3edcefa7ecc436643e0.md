@@ -12,7 +12,7 @@ Repositories: nancy-3012/cloudcost-watch
 - [x] Cost summary and period comparison
 - [x] Anomaly detection (median/MAD)
 - [x] Anomaly harness
-- [ ] Budgets and month-end forecast
+- [x] Budgets and month-end forecast
 - [ ] Scaffold client
 - [ ] Shared components
 - [ ] Import and Overview pages
