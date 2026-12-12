@@ -9,7 +9,7 @@ Repositories: nancy-3012/cloudcost-watch
 - [x] Scaffold server
 - [x] Mongoose models
 - [x] FOCUS CSV import
-- [ ] Cost summary and period comparison
+- [x] Cost summary and period comparison
 - [ ] Anomaly detection (median/MAD)
 - [ ] Anomaly harness
 - [ ] Budgets and month-end forecast
