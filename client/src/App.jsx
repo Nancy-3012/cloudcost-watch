@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout, { PAGES } from './components/Layout.jsx';
+import ComparePage from './pages/ComparePage.jsx';
 import ImportPage from './pages/ImportPage.jsx';
 import OverviewPage from './pages/OverviewPage.jsx';
 
@@ -15,6 +16,7 @@ function Placeholder({ title }) {
 
 const BUILT = {
   '/': <OverviewPage />,
+  '/compare': <ComparePage />,
   '/import': <ImportPage />,
 };
 

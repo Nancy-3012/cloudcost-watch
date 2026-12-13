@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     port: 5173,
     // The browser calls /api/... on the Vite dev server, which forwards to Express.
-    proxy: { '/api': 'http://localhost:5000' },
+    proxy: { '/api': 'http://localhost:5001' },
   },
   test: {
     environment: 'jsdom',

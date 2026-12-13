@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App.jsx';
 import { api, ApiError, useApi, withQuery } from '../api.js';
@@ -15,17 +15,20 @@ function jsonResponse(status, body) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('App shell', () => {
-  it('shows the five pages in the navigation and marks the current one', () => {
+  it('shows the five pages in the navigation and marks the current one', async () => {
+    // The Compare page loads the import list first; with no imports it shows its heading and a link to Import.
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse(200, [])));
     render(
       <MemoryRouter initialEntries={['/compare']}>
         <App />
       </MemoryRouter>,
     );
-    const links = screen.getAllByRole('link').map((a) => a.textContent);
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    const links = within(nav).getAllByRole('link').map((a) => a.textContent);
     expect(links).toEqual(['Overview', 'Compare', 'Anomalies', 'Budgets', 'Import']);
-    expect(screen.getByRole('link', { name: 'Compare' })).toHaveClass('active');
-    expect(screen.getByRole('link', { name: 'Overview' })).not.toHaveClass('active');
-    expect(screen.getByRole('heading', { name: 'Compare' })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: 'Compare' })).toHaveClass('active');
+    expect(within(nav).getByRole('link', { name: 'Overview' })).not.toHaveClass('active');
+    expect(await screen.findByRole('heading', { name: 'Compare' })).toBeInTheDocument();
   });
 
   it('shows a not-found page for unknown paths', () => {
