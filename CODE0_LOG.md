@@ -35,7 +35,12 @@ Code0 list "Code-Zero" as co-author. Commit messages equal the task names.
 - Set up MongoDB with Homebrew and created `server/.env`.
 - Ran the app in the browser and checked numbers: the synthetic file totals $14,289.55 and the Budgets
   projection is $7,315.75 + $250.49 = $7,566.24 (94.6% of $8,000).
-- Told Code0 not to commit, and made the later commits from my own terminal.
+- Told Code0 not to commit. It still committed some tasks. Commits with a Co-authored-by: Code-Zero line are Code0's, and the others are mine.
 
-## 5. Limits of this log
+## 5. Other AI use
+I also used Claude (claude.ai chat) for choosing the idea, step-by-step guidance, reviewing Code0's output, the
+design-guidance prompt used for the restyle, and first drafts of parts of this log and the README, which I
+checked and edited.
+
+## 6. Limits of this log
 It lists the main steps, not every command. The git history and `.code0/tasks/` hold the full task records.
