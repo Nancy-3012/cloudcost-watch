@@ -27,6 +27,8 @@ npm --prefix client run dev      # terminal 2: app on http://localhost:5173
  
 Open http://localhost:5173, go to **Import**, and upload `server/tests/fixtures/focus-sample.csv`
 (synthetic demo data). Not hosted: the app runs locally.
+
+A short demo video is linked in [Screenshots](#7-screenshots).
  
 ## 2. Features
  
@@ -236,6 +238,8 @@ Demo data: the synthetic `focus-sample.csv` (see Run instructions).
 **Import** (past imports list after uploading `focus-sample.csv`)
  
 ![Import](docs/screenshots/05-import.png)
+
+**Short demo video (95 seconds, captions, no audio):** https://drive.google.com/file/d/1zq7pvTzkfR1rDRel2UQhX82I7muN9V3I/view?usp=sharing
  
 ## 8. AI development experience with Code0
  
