@@ -394,6 +394,87 @@ input[type='file']::file-selector-button {
   font-variant-numeric: tabular-nums;
 }
 
+/* Severity and budget status: always a text label; the colour only supports it.
+   Each colour is at least 4.5:1 on white and on the row-hover tint. */
+.severity,
+.status {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.severity-high,
+.status-over {
+  color: var(--bad);
+}
+
+.severity-medium,
+.status-at_risk {
+  color: var(--warn);
+}
+
+.status-ok {
+  color: var(--ok);
+}
+
+.status-no_data {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.row-actions {
+  display: inline-flex;
+  gap: 1rem;
+}
+
+/* Budget form */
+.budget-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 1.25rem 1.25rem;
+  margin: 2rem 0 1.5rem;
+}
+
+.budget-form h2 {
+  margin-top: 0.75rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-grid input:not([type='file']) {
+  background: var(--white);
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  min-height: 2.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+input[type='month'] {
+  background: var(--white);
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  min-height: 2.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- DataTable ---------- */
 .data-table {
   width: 100%;

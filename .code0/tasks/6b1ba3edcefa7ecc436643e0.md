@@ -17,7 +17,7 @@ Repositories: nancy-3012/cloudcost-watch
 - [x] Shared components
 - [x] Import and Overview pages
 - [x] Compare page
-- [ ] Anomalies and Budgets pages
+- [x] Anomalies and Budgets pages
 - [ ] README
 
 ---

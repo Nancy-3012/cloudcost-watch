@@ -74,24 +74,28 @@ export function latestDataDay(imports) {
  */
 export function useApi(path, params) {
   const key = path === null ? null : withQuery(path, params);
-  const [state, setState] = useState({ data: null, error: null, loading: key !== null });
+  // `key` records which request the state belongs to.
+  const [state, setState] = useState({ data: null, error: null, loading: key !== null, key });
   const [version, setVersion] = useState(0);
   const reload = useCallback(() => setVersion((v) => v + 1), []);
 
   useEffect(() => {
     if (key === null) {
-      setState({ data: null, error: null, loading: false });
+      setState({ data: null, error: null, loading: false, key });
       return undefined;
     }
     const controller = new AbortController();
     setState((s) => ({ ...s, error: null, loading: true }));
     request(key, { signal: controller.signal })
-      .then((data) => setState({ data, error: null, loading: false }))
+      .then((data) => setState({ data, error: null, loading: false, key }))
       .catch((error) => {
-        if (error.name !== 'AbortError') setState({ data: null, error, loading: false });
+        if (error.name !== 'AbortError') setState({ data: null, error, loading: false, key });
       });
     return () => controller.abort();
   }, [key, version]);
 
-  return { ...state, reload };
+  // In the render where the path first changes the effect hasn't run yet; report loading
+  // then, so callers never mistake "not fetched yet" for "fetched and empty".
+  const loading = key !== null && (state.loading || state.key !== key);
+  return { data: state.data, error: state.error, loading, reload };
 }
