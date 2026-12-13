@@ -199,16 +199,32 @@ npm --prefix client run build                   # production build into client/d
 
 ## 7. Screenshots
 
-> **Placeholder: images to be added.**
+Demo data: the synthetic `focus-sample.csv` (see [Run instructions](#6-run-instructions)).
 
-- [ ] Overview: total, daily cost chart, top services (`focus-sample.csv`, last 30 days)
-- [ ] Compare: August vs September with the "What drove the change" table
-- [ ] Anomalies: the EC2 spike on 20 Sep 2024
-- [ ] Budgets: projections with On track / At risk / Over budget
-- [ ] Import: result message after an upload, and the missing-columns error
-- [ ] Narrow screen (375 px)
+**Overview (1 Aug - 29 Sep 2024; the EC2 spike is visible just before 20 Sep)**
+
+![Overview](docs/screenshots/01-overview.png)
+
+**Compare (August vs September, grouped by service)**
+
+![Compare](docs/screenshots/02-compare.png)
+
+**Anomalies (the planted EC2 spike on 20 Sep 2024)**
+
+![Anomalies](docs/screenshots/03-anomalies.png)
+
+**Budgets (an $8,000 total budget, projected at risk)**
+
+![Budgets](docs/screenshots/04-budgets.png)
+
+**Import (past imports list after uploading focus-sample.csv)**
+
+![Import](docs/screenshots/05-import.png)
 
 ## 8. AI development experience with Code0
+
+Full log of the Code0 activity: [CODE0_LOG.md](CODE0_LOG.md). Architecture plan:
+[docs/architecture-plan.md](docs/architecture-plan.md).
 
 This project was planned and built with **Code0 (CodeZero)**, an AI coding agent running inside VS Code and
 powered by Claude. This is how the work went:
@@ -217,8 +233,7 @@ powered by Claude. This is how the work went:
   - Code0 wrote an architecture plan: folder structure, server layers, packages, Mongoose models, and a task
     tree of 14 tasks over three days.
   - Code made no changes until the plan was approved in the Code0 panel.
-- **The plan was revised before approval.** After reviewing it, the developer asked for five changes, and the
-  plan was resubmitted with all of them:
+- **The plan was revised before approval.** The revised plan included these five changes:
   1. median/MAD anomaly detection instead of mean and standard deviation;
   2. a seeded precision/recall harness;
   3. read-only anomalies;
@@ -232,10 +247,10 @@ powered by Claude. This is how the work went:
 - **What the developer did by hand.**
   - Ran `npm install` for both parts. The plan's command list did not include it, so Code0 stopped and asked.
   - Upgraded `csv-parse`, `mongoose` and `zod` to newer major versions, and moved the API to port 5001.
-  - Made every git commit. Code0 never commits.
+  - Committed from her own terminal. Early on, Code0 committed some finished tasks itself (those commits list
+    Code-Zero as co-author). The developer then told it not to commit and made the remaining commits herself.
 - **Problems found and fixed along the way:**
-  - Two expected values in a new anomaly unit test were miscalculated. They were caught by re-checking the
-    arithmetic and fixed before the tests were run.
+  - Two expected values in a new anomaly unit test were corrected after re-checking the arithmetic.
   - The `useApi` hook reported "not loading" for one render when its URL first appeared, so a table rendered
     empty before its data arrived. A failing Budgets test exposed this, and it was fixed in the hook.
   - `Intl` printed "Sept" instead of "Sep" on the developer's machine, so dates now use a fixed list of month
@@ -243,7 +258,7 @@ powered by Claude. This is how the work went:
   - A test setup returned a spy from `beforeEach`, which Vitest treats as a cleanup function. The tests passed
     but printed jsdom errors, and this was fixed.
   - Mongoose 9 deprecated `validateSync()`, so the model tests switched to `validate()`.
-  - The developer found pluralization slips ("1 days", "1 anomalies"), which were fixed with a small shared
+  - Pluralization slips ("1 days", "1 anomalies") were found in a polish pass and fixed with a small shared
     helper.
 
 _TODO (developer): add your own reflection on working with Code0: what helped, what you had to correct, what
@@ -293,6 +308,8 @@ Five of the 14 Code0 tasks, with what was asked and the evidence Code0 gave when
   - a $7,000 total budget projects $7,566.24 → **over**;
   - a $4,000 EC2 budget projects $3,374.10 (84.35%) → **at risk**;
   - a $3,000 S3 budget projects $1,880.50 → **ok**.
+  - An $8,000 total budget for September: $7,315.75 spent so far + $250.49 x 1 remaining day = $7,566.24
+    projected, which is 94.6% of the budget, so the status is At risk.
 - *What I verified myself:* TODO
 
 **5. Anomalies and Budgets pages**
@@ -371,6 +388,8 @@ These figures describe behaviour on simulated data, not on real bills.
 - The client bundle is about 760 kB (226 kB gzipped). Vite warns about chunks over 500 kB; the charts are not
   code-split.
 - Some messages still use "rows" and "days" with a count of 1 (for example "Imported 1 rows").
+- npm audit reports 6 dev-only vulnerabilities in the server's test tooling and none in runtime dependencies. I
+  did not run audit fix --force.
 
 ## 12. Data and licence credit
 
