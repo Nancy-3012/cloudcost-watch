@@ -199,25 +199,25 @@ npm --prefix client run build                   # production build into client/d
 
 ## 7. Screenshots
 
-Demo data: the synthetic `focus-sample.csv` (see [Run instructions](#6-run-instructions)).
+Demo data: the synthetic `focus-sample.csv` (see Run instructions).
 
-**Overview (1 Aug - 29 Sep 2024; the EC2 spike is visible just before 20 Sep)**
+**Overview** (1 Aug – 29 Sep 2024; the EC2 spike is visible just before 20 Sep)
 
 ![Overview](docs/screenshots/01-overview.png)
 
-**Compare (August vs September, grouped by service)**
+**Compare** (August vs September, grouped by service)
 
 ![Compare](docs/screenshots/02-compare.png)
 
-**Anomalies (the planted EC2 spike on 20 Sep 2024)**
+**Anomalies** (the planted EC2 spike on 20 Sep 2024)
 
 ![Anomalies](docs/screenshots/03-anomalies.png)
 
-**Budgets (an $8,000 total budget, projected at risk)**
+**Budgets** (an $8,000 total budget, projected at risk)
 
 ![Budgets](docs/screenshots/04-budgets.png)
 
-**Import (past imports list after uploading focus-sample.csv)**
+**Import** (past imports list after uploading `focus-sample.csv`)
 
 ![Import](docs/screenshots/05-import.png)
 
@@ -232,7 +232,7 @@ powered by Claude. This is how the work went:
 - **Plan first, then approval.**
   - Code0 wrote an architecture plan: folder structure, server layers, packages, Mongoose models, and a task
     tree of 14 tasks over three days.
-  - Code made no changes until the plan was approved in the Code0 panel.
+  - Code0 made no changes until the plan was approved in the Code0 panel.
 - **The plan was revised before approval.** The revised plan included these five changes:
   1. median/MAD anomaly detection instead of mean and standard deviation;
   2. a seeded precision/recall harness;
@@ -261,8 +261,11 @@ powered by Claude. This is how the work went:
   - Pluralization slips ("1 days", "1 anomalies") were found in a polish pass and fixed with a small shared
     helper.
 
-_TODO (developer): add your own reflection on working with Code0: what helped, what you had to correct, what
-you would do differently._
+**My reflection.** Code0 saved me time on the repetitive parts: the parser, the models, the page layouts and
+the test files. My own job was checking its work. I ran the tests and the app, recalculated the numbers by hand,
+and did the things it could not do, like installing packages and changing the port. It also did things I had not
+asked for, such as committing on its own, so I told it not to. Next time I would give it smaller tasks and write
+the expected test values myself first.
 
 ## 9. Code0 tasks (3 to 5)
 
@@ -277,7 +280,7 @@ Five of the 14 Code0 tasks, with what was asked and the evidence Code0 gave when
     quoted numbers and negative costs.
 - *Evidence:* 1,000 data rows, all USD; AWS 942, Microsoft 51, Oracle 7; uses `ProviderName`, not
   `ServiceProviderName`.
-- *What I verified myself:* TODO
+- *What I verified myself:* I opened the downloaded file and checked the row count (1,000) and the column names in FOCUS-COLUMNS.md.
 
 **2. FOCUS CSV import**
 - *Asked:* parser and import endpoint that accept `ProviderName` and `ServiceProviderName` and report missing
@@ -289,7 +292,7 @@ Five of the 14 Code0 tasks, with what was asked and the evidence Code0 gave when
     $14,289.55.
   - A missing-columns file returns 400 naming `ServiceName`, `EffectiveCost` and
     `ProviderName or ServiceProviderName`, and nothing is stored.
-- *What I verified myself:* TODO
+- *What I verified myself:* I imported focus-sample.csv in the browser and checked that the row count (240) and total ($14,289.55) matched my own calculation.
 
 **3. Anomaly harness**
 - *Asked:* a seeded random series with 1.5×, 2× and 3× spikes, printing precision and recall per threshold,
@@ -298,7 +301,7 @@ Five of the 14 Code0 tasks, with what was asked and the evidence Code0 gave when
   `tests/unit/anomalyHarness.test.js`. The harness calls the app's own `detectAnomalies()`.
 - *Evidence:* at threshold 3.5, precision is 86.9% and recall for 3× spikes is 100%. The full table is in
   [Testing](#10-testing).
-- *What I verified myself:* TODO
+- *What I verified myself:* I ran the harness myself with seed 42 and checked that its table matched the one in this README.
 
 **4. Budgets and month-end forecast**
 - *Asked:* budget CRUD and a month-end projection against budgets.
@@ -307,17 +310,17 @@ Five of the 14 Code0 tasks, with what was asked and the evidence Code0 gave when
 - *Evidence:* on the synthetic data for September (as of 29 Sep):
   - a $7,000 total budget projects $7,566.24 → **over**;
   - a $4,000 EC2 budget projects $3,374.10 (84.35%) → **at risk**;
-  - a $3,000 S3 budget projects $1,880.50 → **ok**.
-  - An $8,000 total budget for September: $7,315.75 spent so far + $250.49 x 1 remaining day = $7,566.24
+  - a $3,000 S3 budget projects $1,880.50 → **ok**;
+  - an $8,000 total budget for September: $7,315.75 spent so far + $250.49 × 1 remaining day = $7,566.24
     projected, which is 94.6% of the budget, so the status is At risk.
-- *What I verified myself:* TODO
+- *What I verified myself:* I checked the Budgets numbers by hand: 7,315.75 + 250.49 = 7,566.24, and 7,566.24 / 8,000 = 94.6%.
 
 **5. Anomalies and Budgets pages**
 - *Asked:* a read-only Anomalies list with filters, and a budget form with projection bars.
 - *Done:* the two pages, wired into the router, with severity and status shown as words and not only colours.
 - *Evidence:* 8 new client tests. The first run failed 2 tests: one exposed the `useApi` loading bug (fixed in
   `api.js`), and one was a test that jsdom's form validation blocked (the test was corrected).
-- *What I verified myself:* TODO
+- *What I verified myself:* I clicked through every page. My own test run found the "Sept" date bug, which Code0 then fixed.
 
 ## 10. Testing
 
@@ -381,6 +384,11 @@ These figures describe behaviour on simulated data, not on real bills.
 - The real FOCUS sample covers only September 2024. Comparison and 14-day anomaly windows are demonstrated
   with the synthetic file.
 
+**Dependencies**
+- `npm audit --omit=dev` reports 0 vulnerabilities in the client's runtime dependencies. On the server, 0
+  runtime vulnerabilities remain, and `npm audit` still reports 6 dev-only vulnerabilities in the test tooling.
+  I did not run `audit fix --force`.
+
 **Client**
 - No dark mode.
 - The chart colours come from a reference palette documented as colour-blind-validated. The palette checker
@@ -388,8 +396,6 @@ These figures describe behaviour on simulated data, not on real bills.
 - The client bundle is about 760 kB (226 kB gzipped). Vite warns about chunks over 500 kB; the charts are not
   code-split.
 - Some messages still use "rows" and "days" with a count of 1 (for example "Imported 1 rows").
-- npm audit reports 6 dev-only vulnerabilities in the server's test tooling and none in runtime dependencies. I
-  did not run audit fix --force.
 
 ## 12. Data and licence credit
 
