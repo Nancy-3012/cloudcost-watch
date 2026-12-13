@@ -385,10 +385,9 @@ These figures describe behaviour on simulated data, not on real bills.
   with the synthetic file.
 
 **Dependencies**
-- `npm audit --omit=dev` reports 0 vulnerabilities in the client's runtime dependencies. On the server, 0
-  runtime vulnerabilities remain, and `npm audit` still reports 6 dev-only vulnerabilities in the test tooling.
-  I did not run `audit fix --force`.
-
+- `npm audit --omit=dev` reports 0 vulnerabilities in runtime dependencies, for both the server and the client.
+  A plain `npm install` still reports vulnerabilities in dev-only test and build tooling (server: 6, client: 3,
+  some rated critical). I did not run `audit fix --force`, because it forces major-version upgrades of that tooling.
 **Client**
 - No dark mode.
 - The chart colours come from a reference palette documented as colour-blind-validated. The palette checker
