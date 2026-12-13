@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api, useApi } from '../api.js';
 import DataTable from '../components/DataTable.jsx';
-import { formatDate, formatMoney } from '../format.js';
+import { formatDate, formatMoney, plural } from '../format.js';
 
 function ImportResult({ result }) {
   if (!result) return null;
@@ -40,7 +40,7 @@ function ImportResult({ result }) {
         {d.rejectedCount > 0 ? `${d.rejectedCount} rows were skipped.` : 'No rows were skipped.'}{' '}
         {d.anomalies?.error
           ? `Anomaly detection failed: ${d.anomalies.error}`
-          : `${d.anomalies?.detected ?? 0} anomalies found.`}
+          : `${plural(d.anomalies?.detected ?? 0, 'anomaly', 'anomalies')} found.`}
       </p>
       {d.rowErrors?.length > 0 && (
         <details>

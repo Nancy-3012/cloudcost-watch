@@ -3,7 +3,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App.jsx';
 import { api, ApiError, useApi, withQuery } from '../api.js';
-import { formatChange, formatDate, formatMoney, formatPct } from '../format.js';
+import { formatChange, formatDate, formatMoney, formatPct, plural } from '../format.js';
 
 function jsonResponse(status, body) {
   return new Response(body === undefined ? null : JSON.stringify(body), {
@@ -106,6 +106,16 @@ describe('useApi', () => {
     render(<Probe path={null} />);
     expect(screen.getByText('data: null')).toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
+  });
+});
+
+describe('plural', () => {
+  it('uses the singular only for exactly one', () => {
+    expect(plural(1, 'day')).toBe('1 day');
+    expect(plural(0, 'day')).toBe('0 days');
+    expect(plural(30, 'day')).toBe('30 days');
+    expect(plural(1, 'anomaly', 'anomalies')).toBe('1 anomaly');
+    expect(plural(2, 'anomaly', 'anomalies')).toBe('2 anomalies');
   });
 });
 

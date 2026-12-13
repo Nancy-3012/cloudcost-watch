@@ -4,7 +4,7 @@ import { latestDataDay, useApi } from '../api.js';
 import CostChart from '../components/CostChart.jsx';
 import DataTable from '../components/DataTable.jsx';
 import PeriodPicker, { presetRanges } from '../components/PeriodPicker.jsx';
-import { formatDate, formatMoney, formatPct, formatShortDate, GROUP_BY_OPTIONS } from '../format.js';
+import { formatDate, formatMoney, formatPct, formatShortDate, GROUP_BY_OPTIONS, plural } from '../format.js';
 
 const defaultRange = (anchor) => {
   const { from, to } = presetRanges(anchor).find((p) => p.id === '30d');
@@ -83,7 +83,7 @@ export default function OverviewPage() {
               <span className="stat-label">Total cost</span>
               <span className="stat-value">{formatMoney(s.total, s.currency)}</span>
               <span className="muted">
-                {formatDate(s.from)} – {formatDate(s.to)} ({s.days} days)
+                {formatDate(s.from)} – {formatDate(s.to)} ({plural(s.days, 'day')})
               </span>
             </div>
             <div className="stat">

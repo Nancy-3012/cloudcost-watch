@@ -25,6 +25,11 @@ export function formatChange(fraction, digits = 1) {
 // Fixed names rather than Intl, whose short month names differ between ICU versions ("Sep" vs "Sept").
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+// A count with its noun: plural(1, 'day') -> "1 day", plural(2, 'anomaly', 'anomalies') -> "2 anomalies".
+export function plural(count, singular, pluralForm = `${singular}s`) {
+  return `${count} ${count === 1 ? singular : pluralForm}`;
+}
+
 // "2024-09-20" -> "20 Sep".
 export function formatShortDate(value) {
   if (!value) return '—';

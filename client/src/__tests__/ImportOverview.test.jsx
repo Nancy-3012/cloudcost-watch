@@ -78,12 +78,27 @@ describe('ImportPage', () => {
 
     const status = await screen.findByRole('status');
     expect(status).toHaveTextContent('Imported 240 rows from focus-sample.csv (AWS, USD, 1 Aug 2024 – 29 Sep 2024).');
-    expect(status).toHaveTextContent('2 rows were skipped. 1 anomalies found.');
+    expect(status).toHaveTextContent('2 rows were skipped. 1 anomaly found.');
     expect(status).toHaveTextContent('Line 3: ServiceName is empty');
     expect(fetch.mock.calls.find(([, init]) => init?.method === 'POST')[1].body.get('file').name).toBe('focus-sample.csv');
 
     const row = await screen.findByRole('row', { name: /focus-sample\.csv/ });
     expect(within(row).getByText('$14,289.55')).toBeInTheDocument();
+  });
+
+  it.each([
+    [0, '0 anomalies found.'],
+    [1, '1 anomaly found.'],
+    [2, '2 anomalies found.'],
+  ])('says "%s" anomalies in the right form', async (detected, text) => {
+    mockApi({
+      'GET /imports': () => json(200, []),
+      'POST /imports': () => json(201, { ...IMPORT, rowErrors: [], anomalies: { detected } }),
+    });
+    renderPage(<ImportPage />);
+    fireEvent.change(screen.getByLabelText('FOCUS billing CSV'), { target: { files: [new File(['x'], 'bill.csv')] } });
+    fireEvent.click(screen.getByRole('button', { name: 'Import' }));
+    expect(await screen.findByRole('status')).toHaveTextContent(`No rows were skipped. ${text}`);
   });
 
   it('lists the missing columns when the header is wrong', async () => {
@@ -162,6 +177,21 @@ describe('OverviewPage', () => {
     const names = within(table).getAllByRole('row').slice(1).map((r) => within(r).getAllByRole('cell')[0].textContent);
     expect(names).toEqual(['Amazon EC2', 'Amazon RDS', 'Other']);
     expect(within(table).getByText('$1,939.60')).toBeInTheDocument();
+  });
+
+  it('writes "1 day" for a one-day period and "30 days" otherwise', async () => {
+    mockApi({ 'GET /imports': () => json(200, [IMPORT]), 'GET /costs/summary': () => json(200, SUMMARY) });
+    const { unmount } = renderPage(<OverviewPage />);
+    expect(await screen.findByText('31 Aug 2024 – 29 Sep 2024 (30 days)')).toBeInTheDocument();
+    unmount();
+
+    vi.unstubAllGlobals();
+    mockApi({
+      'GET /imports': () => json(200, [IMPORT]),
+      'GET /costs/summary': () => json(200, { ...SUMMARY, from: '2024-09-29', to: '2024-09-29', days: 1 }),
+    });
+    renderPage(<OverviewPage />);
+    expect(await screen.findByText('29 Sep 2024 – 29 Sep 2024 (1 day)')).toBeInTheDocument();
   });
 
   it('re-queries when the grouping changes', async () => {
